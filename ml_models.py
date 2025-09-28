@@ -293,7 +293,7 @@ class MLModels:
             recommendations = {}
             for user in pivot_table.index[:100]:  # Limit to first 100 users for performance
                 user_ratings = pivot_table.loc[user]
-                similar_users = user_similarity_df[user].sort_values(ascending=False)[1:6]  # Top 5 similar users
+                similar_users = user_similarity_df[user].sort_values(ascending=False).iloc[1:6]  # Top 5 similar users
                 
                 # Get recommendations
                 user_recommendations = []

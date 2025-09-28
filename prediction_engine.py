@@ -23,7 +23,7 @@ class PredictionEngine:
                 forecast_result = self.ml_models.arima_forecast(historical_data, periods=1)
                 if 'error' not in forecast_result:
                     return {
-                        'prediction': forecast_result['forecast'].iloc[0],
+                        'prediction': forecast_result['forecast'][0] if hasattr(forecast_result['forecast'], '__getitem__') else forecast_result['forecast'],
                         'confidence': 'Medium'
                     }
             
